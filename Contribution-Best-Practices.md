@@ -6,7 +6,8 @@ Visualsign Parser is a platform for decoding various blockchains in rust, it is 
 
 ## Principles for visualsign-parser
 
-* Minimize Dependencies Aggressively for Release
+* Minimize Dependencies Aggressively for Release Builds
+
 Every dependency is an opportunity for new supply chain risk as well as for build times to increase. This can be mitigated over time by splitting the deployments into different binaries, but the fundamental problem never goes away, you need to remove dependencies or replicate simpler functionalities that a library might provide for better developer ergonomics. However, for development and test builds, we can be more liberal and use packages with higher dependency to make sure tests are clean. While adding more dependencies to `[dev-depencies]` isn't risk free from a security perspective, this can be crucial to validate correctness against public dependencies.
 
 Strategies for checking dependencies
