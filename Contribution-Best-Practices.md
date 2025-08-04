@@ -1,0 +1,24 @@
+This document outlines some of the reasonings and best practices to adopt for contributions. At the time of writing, `visualsign-parser` is very much in active development and some of the specifics may change in future.
+
+# What is Visualsign-parser
+
+Visualsign Parser is a platform for decoding various blockchains in rust, it is deployed as a single binary and needs to work with various different potentially conflicting dependencies with their own ecosystem. The project is split into various packages with `visualsign` package serving as a common 'core' that `chain_parsers` use. 
+
+## Principles for visualsign-parser
+
+* Minimize Dependencies Aggressively for Release
+Every dependency is an opportunity for new supply chain risk as well as for build times to increase. This can be mitigated over time by splitting the deployments into different binaries, but the fundamental problem never goes away, you need to remove dependencies or replicate simpler functionalities that a library might provide for better developer ergonomics. However, for development and test builds, we can be more liberal and use packages with higher dependency to make sure tests are clean. While adding more dependencies to `[dev-depencies]` isn't risk free from a security perspective, this can be crucial to validate correctness against public dependencies.
+
+Strategies for checking dependencies
+
+`cargo tree`
+
+`cargo depgraph` - you can filter sub packages in the workspace using `--root` to set the root package for creating the subgraph, this can help zero in on dependencies
+
+What follows are following
+
+* if the complexity and transitive dependency count is too high, consider re-implementing in a simple way in the repo itself and pull the external dependency as a dev-dependency to use in tests for validity - we want the outputs of the dependency we'd like to use, not the runtime/buildtime cost.
+
+## Test Thoroughly
+- Ensure any changes and refactors are tested thoroughly. You can use tools like `cargo-tarpaulin` for getting test coverage data. We don't have CI integrations and restrictions yet, but as the project grows these will be essential.
+
