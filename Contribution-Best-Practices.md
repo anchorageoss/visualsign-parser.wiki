@@ -23,3 +23,7 @@ What follows are following
 ## Test Thoroughly
 - Ensure any changes and refactors are tested thoroughly. You can use tools like `cargo-tarpaulin` for getting test coverage data. We don't have CI integrations and restrictions yet, but as the project grows these will be essential.
 
+### Pragmatic choices that respect the conventions of blockchains
+
+Our experience working with dozens of blockchains with many different encoding mechanisms has informed us that there's really no one size fits all in encoding any numbers, so instead of forcing one particular default everywhere like base64, we make pragmatic defaults that don't conflict as much as possible and let the blockchains themselves set the conventions that make sense for them. This also applies to giving wallets more power. If there's no established convention, the pragmatic thing to do is to suggest one, but we will always lean towards keeping `visualsign` core itself very lean and minimally opinionated. We want this library to work with as diverse chains like Ethereum that uses RLP and hex, Solana that uses Base58 or Base64 and many others in future that use different encodings, which themselves may change out of our control.
+
