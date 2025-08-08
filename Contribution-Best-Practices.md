@@ -20,7 +20,7 @@ What follows are following
 
 * if the complexity and transitive dependency count is too high, consider re-implementing in a simple way in the repo itself and pull the external dependency as a dev-dependency to use in tests for validity - we want the outputs of the dependency we'd like to use, not the runtime/buildtime cost.
 
-## Test Thoroughly
+### Test Thoroughly
 - Ensure any changes and refactors are tested thoroughly. You can use tools like `cargo-tarpaulin` for getting test coverage data. We don't have CI integrations and restrictions yet, but as the project grows these will be essential.
 
 ### Pragmatic choices that respect the conventions of blockchains
