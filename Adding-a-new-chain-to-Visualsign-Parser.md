@@ -27,7 +27,7 @@ This guide walks you through adding a new blockchain to the VisualSign parser sy
    name = "visualsign-<your-chain>"
    version = "0.1.0"
    edition = "2021"
-   
+
    [dependencies]
    visualsign = { path = "../../visualsign" }
    # Add your chain-specific dependencies here
@@ -94,7 +94,7 @@ impl VisualSignConverter<YourChainTransactionWrapper> for YourChainVisualSignCon
     ) -> Result<SignablePayload, VisualSignError> {
         // Decode the transaction and create human-readable output
         let decoded_info = self.decode_transaction(transaction)?;
-        
+
         // Create the visual representation
         let visual_content = format!(
             "Transaction Type: {}\n\
@@ -156,7 +156,7 @@ mod tests {
             decode_transfers: true,
             transaction_name: None,
         };
-        
+
         let result = converter.convert(&tx, options).unwrap();
         assert!(result.signable_payload.contains("Transaction Type: YourChainName"));
     }
@@ -177,7 +177,7 @@ mod tests {
 
 2. Regenerate proto code:
    ```bash
-   cd src && make proto
+   make proto -C generated
    ```
 
 3. Update `src/parser/app/src/chain_conversion.rs`:
@@ -217,14 +217,14 @@ mod tests {
    ```rust
    fn create_registry() -> visualsign::registry::TransactionConverterRegistry {
        let mut registry = visualsign::registry::TransactionConverterRegistry::new();
-       
+
        // ...existing registrations...
-       
+
        registry.register::<visualsign_your_chain::YourChainTransactionWrapper, _>(
            visualsign::registry::Chain::YourChain,
            visualsign_your_chain::YourChainVisualSignConverter,
        );
-       
+
        registry
    }
    ```
@@ -247,10 +247,10 @@ You can test in two ways - either run the gRPC service for the app which require
      "unsigned_payload": "your_test_transaction_hex"
    }' localhost:50051 parser.ParserService/Parse
    ```
-### b. parser_cli 
+### b. parser_cli
 
 ```
-cd src && cargo run -p parser_cli -- --chain chain_name -o json -t "transaction hex"  
+cd src && cargo run -p parser_cli -- --chain chain_name -o json -t "transaction hex"
 ```
 
 
@@ -285,7 +285,7 @@ If no suitable Rust library exists and you need to use an implementation in anot
 
    fn main() {
        let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
-       
+
        // Build the Go library
        let status = Command::new("go")
            .args(&["build", "-buildmode=c-archive", "-o"])
