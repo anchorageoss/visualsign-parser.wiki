@@ -229,21 +229,30 @@ mod tests {
    }
    ```
 
-## Step 5: Use grpcurl to Debug
+## Step 5: Use grpcurl or parser_cli to Debug
+
+You can test in two ways - either run the gRPC service for the app which requires building the whole stack, or call the parser_cli directly
+
+### a. gRPC Parser
 
 1. Build and run the parser service:
    ```bash
-   cd src && cargo build
-   ./target/debug/parser_app
+   cd src && make parser
    ```
 
 2. Test your implementation with grpcurl:
    ```bash
    grpcurl -plaintext -d '{
-     "chain": 3,
+     "chain": "CHAIN_<NAME>",
      "unsigned_payload": "your_test_transaction_hex"
    }' localhost:50051 parser.ParserService/Parse
    ```
+### b. parser_cli 
+
+```
+cd src && cargo run -p parser_cli -- --chain chain_name -o json -t "transaction hex"  
+```
+
 
 ## Step 6: Use visualsign-display to Render and View in UI
 
