@@ -6,6 +6,7 @@ This guide walks you through adding a new blockchain to the VisualSign parser sy
 
 - Rust development environment
 - Access to the `visualsign-parser` workspace
+- Access to the `visualsign-display` workspace only for step 6 ( private repo as of 01/01/2026 )
 - Understanding of the target blockchain's transaction format
 
 ## Step 1: Copy visualsign-unspecified as Starting Point
